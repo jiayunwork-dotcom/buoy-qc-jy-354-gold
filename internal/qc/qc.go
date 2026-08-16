@@ -15,7 +15,7 @@ type Flag int
 // range, otherwise 0. Checks: Pressure in [940,1060] hPa; WindSpd in [0,80];
 // WaveHt in [0,30]; SST in [-2,40]; Salinity in [0,50].
 func RangeCheck(r obs.Reading) int {
-	if r.Pressure < 940 || r.Pressure >= 1060 {
+	if r.Pressure < 940 || r.Pressure > 1060 {
 		return 1
 	}
 	if r.WindSpd < 0 || r.WindSpd > 80 {
